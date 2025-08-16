@@ -1,0 +1,157 @@
+{
+    "info": {
+      "name": "FastAPI Blog CRUD + Like + Comment (JWT)",
+      "_postman_id": "b83d5e72-847b-4f7d-9f48-2c173f41cdb8",
+      "description": "JWT-enabled collection for FastAPI CRUD, Like, and Comment functionality.",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+      {
+        "name": "Register User",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"saurav\",\n  \"email\": \"saurav@example.com\",\n  \"password\": \"123456\"\n}"
+          },
+          "url": {
+            "raw": "http://127.0.0.1:8000/api/users/",
+            "protocol": "http",
+            "host": ["127.0.0.1"],
+            "port": "8000",
+            "path": ["api", "users", ""]
+          }
+        }
+      },
+      {
+        "name": "Login & Save Token",
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "exec": [
+                "var jsonData = pm.response.json();",
+                "pm.collectionVariables.set(\"jwt_token\", jsonData.access_token);",
+                "console.log('Token saved:', jsonData.access_token);"
+              ],
+              "type": "text/javascript"
+            }
+          }
+        ],
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Content-Type", "value": "application/x-www-form-urlencoded" }
+          ],
+          "body": {
+            "mode": "urlencoded",
+            "urlencoded": [
+              { "key": "username", "value": "saurav" },
+              { "key": "password", "value": "123456" }
+            ]
+          },
+          "url": {
+            "raw": "http://127.0.0.1:8000/api/users/login",
+            "protocol": "http",
+            "host": ["127.0.0.1"],
+            "port": "8000",
+            "path": ["api", "users", "login"]
+          }
+        }
+      },
+      {
+        "name": "Create Post (Auth)",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"title\": \"My First JWT Post\",\n  \"content\": \"This is a protected post.\"\n}"
+          },
+          "url": {
+            "raw": "http://127.0.0.1:8000/api/posts/",
+            "protocol": "http",
+            "host": ["127.0.0.1"],
+            "port": "8000",
+            "path": ["api", "posts", ""]
+          }
+        }
+      },
+      {
+        "name": "Get All Posts",
+        "request": {
+          "method": "GET",
+          "url": {
+            "raw": "http://127.0.0.1:8000/api/posts/",
+            "protocol": "http",
+            "host": ["127.0.0.1"],
+            "port": "8000",
+            "path": ["api", "posts", ""]
+          }
+        }
+      },
+      {
+        "name": "Like Post (Auth)",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{jwt_token}}" }
+          ],
+          "url": {
+            "raw": "http://127.0.0.1:8000/api/posts/1/like",
+            "protocol": "http",
+            "host": ["127.0.0.1"],
+            "port": "8000",
+            "path": ["api", "posts", "1", "like"]
+          }
+        }
+      },
+      {
+        "name": "Add Comment (Auth)",
+        "request": {
+          "method": "POST",
+          "header": [
+            { "key": "Authorization", "value": "Bearer {{jwt_token}}" },
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"text\": \"This is a protected comment.\"\n}"
+          },
+          "url": {
+            "raw": "http://127.0.0.1:8000/api/posts/1/comment",
+            "protocol": "http",
+            "host": ["127.0.0.1"],
+            "port": "8000",
+            "path": ["api", "posts", "1", "comment"]
+          }
+        }
+      },
+      {
+        "name": "Get Post Comments",
+        "request": {
+          "method": "GET",
+          "url": {
+            "raw": "http://127.0.0.1:8000/api/posts/1/comments",
+            "protocol": "http",
+            "host": ["127.0.0.1"],
+            "port": "8000",
+            "path": ["api", "posts", "1", "comments"]
+          }
+        }
+      }
+    ],
+    "variable": [
+      {
+        "key": "jwt_token",
+        "value": ""
+      }
+    ]
+  }
+  
