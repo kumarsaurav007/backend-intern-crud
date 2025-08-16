@@ -40,3 +40,37 @@ backend-intern-crud/
 │── app.db (auto-generated)
 │── postman_collection.json
 ```
+
+
+---
+
+## Setup Instructions
+
+### 1️. Clone the Repository
+```bash
+git clone https://github.com/your-username/backend-intern-crud.git
+cd backend-intern-crud
+```
+### 2. Create and Activate Virtual Environment
+```bash
+python -m venv venv
+# Windows
+venv\Scripts\activate
+# Mac/Linux
+source venv/bin/activate
+```
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+### 4. Create Database Tables
+Run the following in Python shell to create tables:
+```bash
+from src.database import Base, engine
+from src import models
+Base.metadata.create_all(bind=engine)
+```
+### 5. Run the Application
+```bash
+uvicorn src.main:app --reload
+```
